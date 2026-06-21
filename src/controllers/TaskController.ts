@@ -1,29 +1,34 @@
-import { Request } from "express"
+import { Request, Response } from "express"
 import TaskService from "../services/TaskService";
+import ITask from "../models/Task";
 
 const taskService = new TaskService();
 
 class TaskController {
 
     constructor() {}
-
-    // getAll() {
-    //     const result = taskService.getAll()
-    // }
     
     getAll() {
-        console.log('controller - consultando todos');
         const result = taskService.getAll();
+        // console.log(result)
+        return result;
     }
     
     add(req: Request, res: Response) {
         const {descricao, date, status} = req.body;
+
         if(descricao && date && status) {
-            console.log('adicionando uma nova tarefa');
-            const result = taskService.add({descricao, date, status});
-            if(result) {
-                console.log('deu certo tudo ok7');
+            if(status === 'completed' || status === 'in_progress' || status === 'to_do') {
+                const result = taskService.add({descricao, date, status});
+                // console.log(result)
+                res.json(result)
+                res.status(201);
+            } else {
+                res.status(406);
+                res.json({error: "invalid status"});
             }
+        } else {
+            res.json({error: 'paramets pendding'})
         }
     }
     

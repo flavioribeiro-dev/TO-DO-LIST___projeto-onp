@@ -1,3 +1,4 @@
+import { Request, Response } from "express";
 import ITask from "../models/Task";
 
 class TaskRepository {
@@ -9,18 +10,15 @@ class TaskRepository {
     }
 
     getAll() {
-        console.log('repository - consultando todos no BD');
-        return this.tasks;
+        const result = this.tasks;
+        return result;
     }
 
     add(data: ITask) {
-        console.log(this.tasks);
         const obj = data;
         this.tasks.push(obj);
-        console.log(this.tasks);
-        return true;
+        return obj;
     }
-
 }
 
 export default TaskRepository;
