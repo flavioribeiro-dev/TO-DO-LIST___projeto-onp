@@ -8,9 +8,19 @@ class TaskController {
 
     constructor() {}
     
-    getAll() {
-        const result = taskService.getAll();
-        // console.log(result)
+    getAll(req: Request, res: Response) {
+        const {status} = req.query;
+
+        if(status && (status === 'completed' || status === 'in_progress' || status === 'to_do')) {  
+            // console.log('ok')
+            taskService.getByStatus(status);
+        } else {
+            // console.log('status invalido')
+            return
+        }
+        
+        const result = taskService.getAll();    // Buscando todas as tarefas...
+        console.log(result)
         return result;
     }
     

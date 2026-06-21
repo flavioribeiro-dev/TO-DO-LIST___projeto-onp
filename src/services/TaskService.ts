@@ -13,6 +13,17 @@ class TaskService {
         return result;
     }
 
+    getByStatus(status: string) {
+        const result = taskRepository.getAll();
+        const tasks: ITask[] = [];
+        result.map((obj) => {
+            if(obj.status === status) {
+                tasks.push(obj);
+            }
+        })
+        return tasks;
+    }
+
     add(data: ITask) {
         const result = taskRepository.add(data);
         return result;
