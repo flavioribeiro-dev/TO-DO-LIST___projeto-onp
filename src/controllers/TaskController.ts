@@ -9,18 +9,19 @@ class TaskController {
     constructor() {}
     
     getAll(req: Request, res: Response) {
-        // const {status} = req.query;
-        // console.log(status)
-
-        // if(status && (status === 'completed' || status === 'in_progress' || status === 'to_do')) {  
-        //     const result = taskService.getByStatus(status);
-        // } else {
-        //     res.json({error: 'status invalido'})
-        //     res.status(406);
-        // }
+        const {status} = req.query as { status?: string };
         
-        const result = taskService.getAll();    // Buscando todas as tarefas...
-        console.log(result)
+        if(status && (status == 'completed' || status == 'in_progress' || status == 'to_do')) {
+            const result = taskService.getByStatus(status);
+            res.json(result);
+            return;
+        } else if (status && (status !== 'completed' && status !== 'in_progress' && status !== 'to_do')) {
+            res.status(406);
+            res.json({ error: 'status invalido' });
+            return;
+        }
+        
+        const result = taskService.getAll(); 
         res.json(result);
     }
 
@@ -32,8 +33,8 @@ class TaskController {
             res.json(result);
             return
         } else {
-            res.json({error: 'invalid id_task params'});
             res.status(401);
+            res.json({error: 'invalid id_task params'});
             return
         }
     }
