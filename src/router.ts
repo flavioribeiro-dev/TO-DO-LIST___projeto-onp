@@ -6,9 +6,10 @@ const taskController = new TaskController();
 const router = Router();
 
 router.get('/tasks', taskController.getAll)
-// router.get('/tasks', taskController.getByStatus) // Filtrar por status
-router.post('/tasks/', taskController.add as any)
-// router.put('/tasks/:id', )
+router.get('/tasks/:id', taskController.getById)
+router.post('/tasks/', taskController.add as any);
+// router.put('/tasks/:id', taskController.update);
+// router.put('/tasks/:id', taskController.update);
 // router.delete('/tasks/:id', )
 
 
