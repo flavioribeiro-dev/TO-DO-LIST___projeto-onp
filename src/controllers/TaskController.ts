@@ -26,16 +26,15 @@ class TaskController {
     }
 
     getById(req: Request, res: Response) {
-        let id_task = req.params.id;
+        let { id_task } = req.params;
         
         if(id_task) {
             const result = taskService.getById(id_task as string, res);
+            res.status(200);
             res.json(result);
-            return
         } else {
-            res.status(401);
+            res.status(206)
             res.json({error: 'invalid id_task params'});
-            return
         }
     }
 
@@ -45,11 +44,10 @@ class TaskController {
         if(id && descricao && date && status) {
             if(status === 'completed' || status === 'in_progress' || status === 'to_do') {
                 const result = taskService.add({id, descricao, date, status});
-                // console.log(result)
                 res.json(result)
                 res.status(201);
             } else {
-                res.status(406);
+                res.status(206);
                 res.json({error: "invalid status"});
             }
         } else {

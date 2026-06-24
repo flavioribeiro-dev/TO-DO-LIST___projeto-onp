@@ -28,7 +28,6 @@ class TaskService {
         const result = taskRepository.getAll();
         const final = result.map((obj) => {
             if(obj.id === id_task) {
-                // console.log(obj)
                 return obj;
             }
         })

@@ -6,7 +6,7 @@ const taskController = new TaskController();
 const router = Router();
 
 router.get('/tasks', taskController.getAll)
-router.get('/tasks/:id', taskController.getById)
+router.get('/tasks/:id_task', taskController.getById)
 router.post('/tasks/', taskController.add as any);
 // router.put('/tasks/:id', taskController.update);
 // router.put('/tasks/:id', taskController.update);
