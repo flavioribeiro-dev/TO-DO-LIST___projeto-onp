@@ -9,19 +9,19 @@ class TaskController {
     constructor() {}
     
     getAll(req: Request, res: Response) {
-        const {status} = req.query;
+        // const {status} = req.query;
+        // console.log(status)
 
-        if(status && (status === 'completed' || status === 'in_progress' || status === 'to_do')) {  
-            // console.log('ok')
-            taskService.getByStatus(status);
-        } else {
-            // console.log('status invalido')
-            return
-        }
+        // if(status && (status === 'completed' || status === 'in_progress' || status === 'to_do')) {  
+        //     const result = taskService.getByStatus(status);
+        // } else {
+        //     res.json({error: 'status invalido'})
+        //     res.status(406);
+        // }
         
         const result = taskService.getAll();    // Buscando todas as tarefas...
         console.log(result)
-        return result;
+        res.json(result);
     }
 
     getById(req: Request, res: Response) {

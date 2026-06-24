@@ -9,7 +9,7 @@ class TaskRepository {
         this.tasks = [
             { id: '1', descricao: 'almoçar', date: '16/06/2026', status: 'completed' },
             { id: '2', descricao: 'tomar café', date: '16/06/2026', status: 'in_progress' },
-            { id: '3', descricao: 'jantar', date: '16/06/2026', status: 'to_do' },
+            { id: '3', descricao: 'jantar', date: '16/06/2026', status: 'to_do'}
         ]
     }
  
