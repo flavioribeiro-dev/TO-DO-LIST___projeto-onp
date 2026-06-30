@@ -56,10 +56,11 @@ class TaskController {
     }
     
     update(req: Request, res: Response) {
-        const { descricao, date, status } = req.query;
-        let id = req.params.id;
+        const id_task = req.params.id_task;
+        const { id, descricao, date, status } = req.body;
         
-        const result = taskService.update({id, descricao, date, status} as ITask);
+        const result = taskService.update({ id_task, id, descricao, date, status });
+
     }
     
     delete() {}

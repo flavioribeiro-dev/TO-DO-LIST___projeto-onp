@@ -39,19 +39,13 @@ class TaskService {
         return result;
     }
 
-    update(data: ITask) {
-        // return taskRepository.update(id, data);
-        // return taskRepository.update(id)
-        taskRepository.getQtdeTastks();
+    update(data: any) {
+        console.log(data)
     }
 
 
 
-    getIndexById() {
-        const qtde_tasks = taskRepository.getQtdeTastks();
-        // console.log(qtde_tasks);
-        return qtde_tasks;
-    }
+
 }
 
 export default TaskService;
