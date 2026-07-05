@@ -5,3 +5,5 @@
 - 203: form url encoded
 - 204: criacao da Action ADD (post)
 - 205: criacao da Action GETALL (get)
+- 206: criacao da Action GET-BY-ID (get)
+- 207: criacao da Action UPDATE (put) --- 

@@ -24,14 +24,35 @@ class TaskService {
         return tasks;
     }
 
-    getById(id_task: string, res: Response) {
+    getById(id_task: number, res: Response) {
+        id_task -= 1;
+        const result = taskRepository.getById(id_task);
+        // const final = result.map((obj) => {
+        //     if(obj.id === id_task) {
+        //         return obj;
+        //     } else {
+        //         return
+        //     }
+        // })
+        // return final;
+        // console.log(result)
+        if(result) {
+            return result;
+        }
+        res.json({error: 'registro não encontrado'})
+    }
+
+    // Para consultar se existe e a posição do elemento na Array do BD...
+    getIndexById(id_task: string): number | null {
+        let position: number | null = null;
         const result = taskRepository.getAll();
-        const final = result.map((obj) => {
-            if(obj.id === id_task) {
-                return obj;
+
+        const index = result.map( (obj, index) => {
+            if(obj.id == id_task) {
+                position = index;
             }
-        })
-        return final;
+        } )
+        return position;
     }
 
     add(data: ITask) {
@@ -39,8 +60,17 @@ class TaskService {
         return result;
     }
 
+
+
     update(data: any) {
-        console.log(data)
+        // DATA recebe todos os dados (recebidos pelo Body e como Parâmetro da rota)
+        // Verifica se o id recebido como parâmetro corresponde a algum registro existente no BD
+        // Se existir, solicitar alteração no BD
+
+        const position = this.getIndexById(data.id_task)
+        if(position != null) {
+            const result = taskRepository.update(data, position)
+        }
     }
 
 

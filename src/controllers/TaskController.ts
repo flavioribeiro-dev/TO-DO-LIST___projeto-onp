@@ -29,7 +29,7 @@ class TaskController {
         let { id_task } = req.params;
         
         if(id_task) {
-            const result = taskService.getById(id_task as string, res);
+            const result = taskService.getById(id_task as any, res);
             res.status(200);
             res.json(result);
         } else {
@@ -41,7 +41,7 @@ class TaskController {
     add(req: Request, res: Response) {
         const {id, descricao, date, status} = req.body;
 
-        if(id && descricao && date && status) {
+        if(id && descricao && date && status) {     // itens obrigatórios que precisam constar na requisição
             if(status === 'completed' || status === 'in_progress' || status === 'to_do') {
                 const result = taskService.add({id, descricao, date, status});
                 res.json(result)
@@ -59,8 +59,20 @@ class TaskController {
         const id_task = req.params.id_task;
         const { id, descricao, date, status } = req.body;
         
-        const result = taskService.update({ id_task, id, descricao, date, status });
+        // 1º - confirmar se todos os dados necessários estão presentes na requisição
+        if(id_task && id && descricao && date && status) {
+            if(status === 'completed' || status === 'in_progress' || status === 'to_do') {
 
+                const result = taskService.update({ id_task, id, descricao, date, status });
+
+            } else {
+                res.status(401);
+                res.json({ error: 'invalid status parameter' });
+            }
+        } else {
+            res.status(401)
+            res.json({ error: "invalid parameters" });
+        }
     }
     
     delete() {}
