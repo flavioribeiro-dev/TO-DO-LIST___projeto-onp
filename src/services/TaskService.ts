@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { Request, response, Response } from "express";
 import ITask from "../models/Task";
 import TaskRepository from "../repositories/TaskRepository";
 
@@ -60,20 +60,17 @@ class TaskService {
         return result;
     }
 
-
-
     update(data: any) {
-        // DATA recebe todos os dados (recebidos pelo Body e como Parâmetro da rota)
-        // Verifica se o id recebido como parâmetro corresponde a algum registro existente no BD
-        // Se existir, solicitar alteração no BD
-
         const position = this.getIndexById(data.id_task)
         if(position != null) {
             const result = taskRepository.update(data, position)
         }
     }
 
-
+    delete(id_task: string) {
+        const position = this.getIndexById(id_task);
+        return taskRepository.delete(position as number);
+    }
 
 
 }

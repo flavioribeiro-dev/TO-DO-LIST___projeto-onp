@@ -53,6 +53,11 @@ class TaskRepository {
             this.tasks[position].status = data.status;
         }
     }
+
+    delete(position: number) {
+        delete this.tasks[position];
+        return position;
+    }
 }
 
 export default TaskRepository;

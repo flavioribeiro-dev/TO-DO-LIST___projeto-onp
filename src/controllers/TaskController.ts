@@ -75,7 +75,20 @@ class TaskController {
         }
     }
     
-    delete() {}
+    delete(req: Request, res: Response) {
+        const id_task = req.params.id_task;
+
+        if(id_task) {
+
+             const result = taskService.delete(id_task as string);
+             res.json(result)
+
+        } else {
+            res.json({ error: 'id_task is required' })
+            res.status(401);
+        }
+        // console.log(id_task)
+    }
 
 }
 

@@ -7,3 +7,4 @@
 - 205: criacao da Action GETALL (get)
 - 206: criacao da Action GET-BY-ID (get)
 - 207: criacao da Action UPDATE (put) --- 
+- 208: criação da Action DELETE (delete)
