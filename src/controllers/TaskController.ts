@@ -1,6 +1,6 @@
 import { Request, Response } from "express"
 import TaskService from "../services/TaskService";
-import ITask from "../models/Task";
+import { GetSchema } from "../schemas/TaskSchema";
 
 const taskService = new TaskService();
 
@@ -8,21 +8,15 @@ class TaskController {
 
     constructor() {}
     
-    getAll(req: Request, res: Response) {
-        const {status} = req.query as { status?: string };
-        
-        if(status && (status == 'completed' || status == 'in_progress' || status == 'to_do')) {
-            const result = taskService.getByStatus(status);
+    async getAll(req: Request, res: Response) {
+        try {
+            await GetSchema.validate(req.query)     
+            const result = taskService.getByStatus(req.query.status as string);
+            res.json(result)
+        } catch (error) {
+            const result = taskService.getAll(); 
             res.json(result);
-            return;
-        } else if (status && (status !== 'completed' && status !== 'in_progress' && status !== 'to_do')) {
-            res.status(406);
-            res.json({ error: 'status invalido' });
-            return;
         }
-        
-        const result = taskService.getAll(); 
-        res.json(result);
     }
 
     getById(req: Request, res: Response) {

@@ -8,3 +8,5 @@
 - 206: criacao da Action GET-BY-ID (get)
 - 207: criacao da Action UPDATE (put) --- 
 - 208: criação da Action DELETE (delete)
+- 209: introdução à utilização de Middlewares
+- 210: validaçõde com YUP 1
