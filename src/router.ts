@@ -9,7 +9,7 @@ router.get('/tasks', taskController.getAll)
 router.get('/tasks/:id_task', taskController.getById)
 router.post('/tasks/', taskController.add as any);
 router.put('/tasks/:id_task', taskController.update);
-router.delete('/tasks/:id_task', taskController.delete)
+router.delete('/tasks/:id_task', taskController.delete);
 
 
 export default router;

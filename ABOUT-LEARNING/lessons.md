@@ -9,4 +9,6 @@
 - 207: criacao da Action UPDATE (put) --- 
 - 208: criação da Action DELETE (delete)
 - 209: introdução à utilização de Middlewares
-- 210: validaçõde com YUP 1
+- 210: validações com YUP - GetAll, GetById, GetByIndex
+- 211: validações com YUP - Add
+- 212: validações com YUP - Update e Delete

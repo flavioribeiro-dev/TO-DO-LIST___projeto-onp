@@ -1,6 +1,7 @@
 import { Request, Response } from "express"
 import TaskService from "../services/TaskService";
-import { GetSchema } from "../schemas/TaskSchema";
+import { GetSchema, GetByIdSchema, AddSchema, UpdateSchema, UpdateSchemaParams, DeleteSchema } from "../schemas/TaskSchema";
+import ITask from "../models/Task";
 
 const taskService = new TaskService();
 
@@ -19,71 +20,70 @@ class TaskController {
         }
     }
 
-    getById(req: Request, res: Response) {
-        let { id_task } = req.params;
-        
-        if(id_task) {
-            const result = taskService.getById(id_task as any, res);
-            res.status(200);
-            res.json(result);
-        } else {
-            res.status(206)
-            res.json({error: 'invalid id_task params'});
-        }
-    }
+    async getById(req: Request, res: Response) {
 
-    add(req: Request, res: Response) {
-        const {id, descricao, date, status} = req.body;
+        try {
+            await GetByIdSchema.validate(req.params);
 
-        if(id && descricao && date && status) {     // itens obrigatórios que precisam constar na requisição
-            if(status === 'completed' || status === 'in_progress' || status === 'to_do') {
-                const result = taskService.add({id, descricao, date, status});
-                res.json(result)
-                res.status(201);
-            } else {
-                res.status(206);
-                res.json({error: "invalid status"});
-            }
-        } else {
-            res.json({error: 'paramets pendding'})
-        }
-    }
-    
-    update(req: Request, res: Response) {
-        const id_task = req.params.id_task;
-        const { id, descricao, date, status } = req.body;
-        
-        // 1º - confirmar se todos os dados necessários estão presentes na requisição
-        if(id_task && id && descricao && date && status) {
-            if(status === 'completed' || status === 'in_progress' || status === 'to_do') {
+            const id_task = Number(req.params.id_task);
+            const result = taskService.getById(id_task)
+            res.json(result)
+            res.status(200)
 
-                const result = taskService.update({ id_task, id, descricao, date, status });
-
-            } else {
-                res.status(401);
-                res.json({ error: 'invalid status parameter' });
-            }
-        } else {
+        } catch (error) {
+            res.json({ error: error })
             res.status(401)
-            res.json({ error: "invalid parameters" });
+        }
+    }
+
+    async add(req: Request, res: Response) {
+        try {
+
+            await AddSchema.validate(req.body)
+            const result = taskService.add(req.body)
+            res.json(result)
+            res.status(201)
+
+        } catch (err) {
+            res.json({error: err })
+            res.status(406);
         }
     }
     
-    delete(req: Request, res: Response) {
+    async update(req: Request, res: Response) {
         const id_task = req.params.id_task;
+        
+        try {    
+            await UpdateSchemaParams.validate(id_task);
+            await UpdateSchema.validate(req.body);
+            
+            const { id, descricao, date, status } = req.body;
+            const result = await taskService.update( {id_task, id, descricao, date, status} );
+            res.json(result);
+            res.status(200);
 
-        if(id_task) {
-
-             const result = taskService.delete(id_task as string);
-             res.json(result)
-
-        } else {
-            res.json({ error: 'id_task is required' })
-            res.status(401);
+        } catch (err) {
+            res.json({ error: err })
+            res.status(400)
         }
-        // console.log(id_task)
     }
+    
+    async delete(req: Request, res: Response) {
+        // const { id_task } = req.params;
+        try {
+            
+            let id = await DeleteSchema.validate(req.params.id_task);
+            console.log(id)
 
+            const result = taskService.delete(req.params.id_task as string);
+            res.json(result)
+            res.status(200)
+
+        } catch (err) {
+            res.json({ error: err });
+            res.status(406);
+        }
+    }
 }
 
 export default TaskController;

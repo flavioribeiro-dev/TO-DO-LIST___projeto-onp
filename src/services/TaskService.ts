@@ -1,6 +1,7 @@
 import { Request, response, Response } from "express";
 import ITask from "../models/Task";
 import TaskRepository from "../repositories/TaskRepository";
+import { LargeNumberLike } from "node:crypto";
 
 const taskRepository = new TaskRepository;
 
@@ -24,7 +25,7 @@ class TaskService {
         return tasks;
     }
 
-    getById(id_task: number, res: Response) {
+    getById(id_task: number) {
         id_task -= 1;
         const result = taskRepository.getById(id_task);
         // const final = result.map((obj) => {
@@ -39,7 +40,7 @@ class TaskService {
         if(result) {
             return result;
         }
-        res.json({error: 'registro não encontrado'})
+        // res.json({error: 'registro não encontrado'})
     }
 
     // Para consultar se existe e a posição do elemento na Array do BD...
@@ -60,10 +61,11 @@ class TaskService {
         return result;
     }
 
-    update(data: any) {
+    async update(data: any) {
         const position = this.getIndexById(data.id_task)
         if(position != null) {
             const result = taskRepository.update(data, position)
+            return result;
         }
     }
 
